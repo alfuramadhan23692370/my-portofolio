@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Alfu Ramadhan | Portofolio Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel-stylesheet">
+    
+    <style>
+        /* Variabel CSS KONSISTEN (Deep Sapphire & Aqua) */
+        :root {
+            --primary-color: #7afcff; /* Light Cyan/Aqua */
+            --secondary-color: #0a1931; /* Deep Sapphire Blue (Latar Belakang) */
+            --card-bg: #1c2e4a; /* Biru Tua Sedang */
+            --light-text: #ffffff;
+            --font-main: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding-top: 80px; /* Ruang untuk navbar fixed */
+        }
+
+        /* -------------------------------------- */
+        /* Navbar (Konsisten) */
+        /* -------------------------------------- */
+
+        .navbar-layered {
+            background-color: rgba(10, 25, 49, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .logo a { font-size: 1.6em; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        .nav-links a { color: #ccc; text-decoration: none; margin-left: 30px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .cta-button { padding: 8px 18px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; border-radius: 4px; font-weight: 700; transition: all 0.3s ease; }
+
+        /* -------------------------------------- */
+        /* Profil/Hero Section (Mirip about.html) */
+        /* -------------------------------------- */
+
+        .profile-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px 20px; /* Padding bawah lebih kecil */
+        }
+        
+        .profile-header {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            padding-bottom: 50px;
+            border-bottom: 1px solid var(--card-bg);
+            margin-bottom: 40px;
+        }
+
+        /* Foto Profil dan Lingkaran Neon (Gaya Kritis) */
+        .photo-container {
+            flex-shrink: 0;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden; /* KRITIS: Memotong bagian yang keluar dari lingkaran */
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 10px rgba(122, 252, 255, 0.5);
+            margin-top: 10px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* KRITIS: Memastikan foto mengisi penuh tanpa distorsi */
+        }
+
+        .bio-text {
+            flex-grow: 1;
+        }
+
+        .bio-text h1 {
+            font-size: 1.3em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--light-text);
+        }
+
+        .bio-text p {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .bio-text .expertise {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.0em;
+            display: block;
+            margin-bottom: 20px;
+        }
+        
+        .cta-group a {
+            margin-right: 15px;
+            padding: 10px 20px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .cta-group .primary {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .cta-group .secondary {
+            background-color: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--light-text);
+        }
+
+        /* -------------------------------------- */
+        /* Skill Cards Section (Mirip about.html) */
+        /* -------------------------------------- */
+
+        .skills-section {
+            padding: 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skills-section h2 {
+            font-size: 1.5em;
+            font-weight: 900;
+            color: var(--light-text);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .skill-card h3 {
+            font-size: 1.0em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #334e7a;
+            padding-bottom: 5px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card ul li {
+            padding: 5px 0;
+            font-size: 0.95em;
+            color: #ccc;
+        }
+        
+        /* -------------------------------------- */
+        /* Footer */
+        /* -------------------------------------- */
+        .footer {
+            background-color: var(--secondary-color);
+            color: var(--card-bg);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+        
+        /* Responsif Sederhana */
+        @media screen and (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .photo-container {
+                margin: 0 auto 30px;
+            }
+            .bio-text h1 {
+                font-size: 2em;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-layered">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Halaman Beranda</a></div>
+            <div class="nav-links">
+                <a href="index.html" class="active">BERANDA</a>
+                <a href="project.html">PROJECT</a>
+                <a href="about.html">PROFIL</a>
+                <a href="contact.html">KONTAK</a>
+            </div>
+            <a href="contact.html" class="cta-button">KONSULTASI</a>
+        </div>
+    </nav>
+    
+    <section class="profile-section">
+        <div class="profile-header">
+            <div class="photo-container">
+                <img src="images/Anti Korupsi.jpg" alt="Foto Profil Alfu Ramadhan">
+            </div>
+            <div class="bio-text">
+                <h1> Halo Saya Alfu Ramadhan </h1>
+                <p>
+                    Mahasiswa Informatika yang membangun solusi digital modern, cepat, dan berfokus pada pengalaman pengguna. Saya menggabungkan kemampuan coding dan desain untuk menciptakan aplikasi dan antarmuka yang fungsional, elegan, dan berdampak.
+                </p>
+                <span class="expertise">Keahlian Utama: UI/UX Architecture, Full-Stack Development, Design System Implementation.</span>
+                
+                <div class="cta-group">
+                    <a href="project.html" class="primary">Lihat Koleksi Projects</a>
+                    <a href="contact.html" class="secondary">Hubungi Saya</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2>Keahlian Teknis</h2>
+            <div class="skill-grid">
+                
+                <div class="skill-card">
+                    <h3>WEB DEVELOPMENT</h3>
+                    <ul>
+                        <li>HTML5, CSS3, JavaScript</li>
+                        <li>Artificial Intelligence</li>
+                        <li>HTML5 & CSS JavaScript</li>
+                        <li>Node.js & Express</li>
+                        <li>Database Administration</li>
+                        <li>Control Git & GitHub</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>BACK-END & DATABASE</h3>
+                    <ul>
+                        <li>Node.js / Express</li>
+                        <li>Python / Django</li>
+                        <li>PostgreSQL, MongoDB</li>
+                        <li>MySQL / MariaDB</li>
+                        <li>Database Normalization</li>
+                        <li>Entity Relationship Diagram</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <h3>DESAIN & ARSITEKTUR</h3>
+                    <ul>
+                        <li>Figma & Sketch (Prototyping)</li>
+                        <li>Information Architecture (IA)</li>
+                        <li>Design System (Atomic Design)</li>
+                        <li>Adobe Photoshop & Illustrator</li>
+                        <li>Logo Design & Branding</li>
+                    </ul>
+                </div>
+
+               <div class="skill-card">
+    <h3>JOKI TUGAS MAHASISWA</h3>
+    <ul>
+        <li>Tugas Makalah</li>
+        <li>Tugas Laporan</li>
+        <li>Tugas Harian</li>
+        <li>PPT Presentasi</li>
+        <li>Skripsi</li>
+        <li>Jasa Ketik Dokumen</li>
+    </ul>
+</div>
+        
+        
+
+    </section>
+
+    <footer class="footer">
+        <p>2025 | Dikembangkan dan dikelola oleh Alfu Ramadhan.</p>
+    </footer>
+
+</body>
+</html>

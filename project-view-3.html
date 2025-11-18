@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Proyek: E-Tiket Kapal | Alfu Ramadhan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel CSS KONSISTEN (Deep Sapphire & Aqua) */
+        :root {
+            --primary-color: #7afcff; 
+            --secondary-color: #0a1931; 
+            --card-bg: #1c2e4a; 
+            --light-text: #ffffff;
+            --font-main: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* Navbar (Disederhanakan untuk konsistensi) */
+        .navbar-layered {
+            background-color: rgba(10, 25, 49, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .logo a { font-size: 1.6em; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+        .nav-links a { color: #ccc; text-decoration: none; margin-left: 30px; transition: color 0.3s; }
+        .cta-button { padding: 8px 18px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; border-radius: 4px; font-weight: 700; }
+        
+        /* -------------------------------------- */
+        /* Gaya Halaman Detail */
+        /* -------------------------------------- */
+
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 30px 60px;
+        }
+
+        /* HEADER */
+        .detail-header {
+            margin: 40px auto 20px;
+        }
+        
+        .detail-header a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .detail-header h1 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+        
+        .detail-header p {
+            font-size: 1.0em;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        /* METADATA BLOCK (Sesuai dengan Foto) */
+        .metadata-block {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 50px;
+            align-items: flex-start;
+        }
+        
+        .metadata-img-card {
+            flex-shrink: 0;
+            width: 350px;
+            height: 155px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .metadata-img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .metadata-grid-container {
+            flex-grow: 3;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .meta-item {
+            background-color: var(--card-bg);
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.95em;
+            color: #ccc;
+        }
+
+        .meta-item strong {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* DETAIL CONTENT SECTION */
+        .detail-content-block {
+            margin-bottom: 40px;
+        }
+
+        .detail-content-block h2 {
+            font-size: 1.2em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .detail-content-block p {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .content-number {
+            color: var(--primary-color);
+            font-size: 4em;
+            font-weight: 900;
+            display: inline-block;
+            margin-right: 15px;
+            vertical-align: top;
+            line-height: 1;
+        }
+
+        /* TECH STACK TAGS */
+        .tech-stack-container h2 {
+            font-size: 1.0em;
+            color: var(--light-text);
+            margin-bottom: 20px;
+            border-top: 1px dashed var(--card-bg);
+            padding-top: 20px;
+        }
+        
+        .tech-stack-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-stack-tags span {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: var(--card-bg);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .metadata-block {
+                flex-direction: column;
+            }
+            .metadata-img-card {
+                width: 100%;
+                height: 200px;
+            }
+        }
+
+        
+        .image-gallery {
+            display: flex; /* Mengatur gambar agar sejajar secara horizontal */
+            justify-content: space-around; /* Memberikan ruang antar gambar */
+            align-items: center; /* Menyelaraskan secara vertikal jika tinggi berbeda */
+            margin-bottom: 20px; /* Jarak antara galeri dan teks di bawahnya */
+            flex-wrap: wrap; /* Agar gambar turun ke baris baru jika layar terlalu kecil */
+        }
+
+        .image-gallery img {
+            width: 20%; /* Mengambil sekitar 30% lebar wadah, menyisakan ruang untuk margin */
+            max-width: 250px; /* Batasi ukuran maksimal gambar */
+            height: auto; /* Mempertahankan rasio aspek gambar */
+            border-radius: 8px; /* Sudut membulat */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+            margin: 10px; /* Jarak antar gambar */
+        }
+
+        /* Responsive design untuk layar kecil */
+        @media (max-width: 680px) {
+            .image-gallery img {
+                width: 45%; /* Lebih besar untuk layar tablet */
+            }
+        }
+        @media (max-width: 680px) {
+            .image-gallery img {
+                width: 40%; /* Penuh untuk layar ponsel */
+            }
+        }
+    </style>
+</head>
+<body>
+    </body>
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-layered">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Halaman 3</a></div>
+            <div class="nav-links">
+                <a href="index.html">BERANDA</a>
+                <a href="project.html" class="active">PROJECT</a>
+                <a href="about.html">PROFIL</a>
+                <a href="contact.html">KONTAK</a>
+            </div>
+            <a href="contact.html" class="cta-button">KONSULTASI</a>
+        </div>
+    </nav>
+    
+    <div class="detail-container">
+
+        <div class="detail-header">
+            <a href="project.html">← Kembali ke Semua Project</a>
+            <h1>JASA JOKI TUGAS MAHASISWA</h1>
+            <p>JASA JOKI TUGAS MAHASISWA</p>
+        </div>
+
+        <div class="metadata-block">
+            <div class="metadata-img-card">
+                <img src="images/layanan joki tugas.jpg" alt="Pengaduan Masyarakat">
+            </div>
+
+            <div class="metadata-grid-container">
+                
+                <div class="meta-item"><span>LAYANAN</span><strong>Joki Tugas Mahasiswa</strong></div>
+                <div class="meta-item"><span>PELANGGAN</span><strong>Mahasiswa</strong></div>
+                <div class="meta-item"><span>DURASI</span><strong>24 Jam Aktif</strong></div>
+                <div class="meta-item"><span>PLATFORM</span><strong>Word, PPT, DLL</strong></div>
+                <div class="meta-item"><span>STATUS</span><strong>Aktif</strong></div>
+                <div class="meta-item"><span>MANFAAT</span><strong>Tugas Terselesaikan</strong></div>
+                
+
+            </div>
+        </div>
+
+        <div class="detail-content-block">
+            <div style="display: inline-block; max-width: 65%;">
+                <h2> TUJUAN</h2>
+                <p>
+                    Layanan Joki Tugas Mahasiswa adalah solusi cepat, rapi, dan profesional untuk semua kebutuhan akademikmu. Hemat waktu, hasil maksimal, aktivitas tetap lancar.
+                </p>
+            </div>
+        </div>
+
+        <div class="image-gallery">
+    <img src="images/foto makalah.jpg" alt="Deskripsi Foto 1">
+    <img src="images/tugas laporan.jpg" alt="Deskripsi Foto 2">
+    <img src="images/Studying 📖.jpeg" alt="Deskripsi Foto 3">
+</div>
+
+        <div class="tech-stack-container">
+            <h2>FITUR LAYANAN</h2>
+            <div class="tech-stack-tags">
+                <span>Segala jenis tugas</span>
+                <span>Deadline fleksibel</span>
+                <span>Hasil rapi</span>
+                <span>Konsultasi</span>
+                <span>Privasi aman</span>
+                <span>Harga terjangkau</span>
+                <span>Nilai Mantap</span>
+            
+            </div>
+            
+            <h2 style="margin-top: 30px;">TAMBAHAN</h2>
+            <div class="tech-stack-tags">
+                <span>No WhatsApp 082310371911</span>
+                <span>Konsultasi</span>
+                <span>Kirim data</span>
+                <span>Konsultasi gratis</span>
+                <span>Layanan 24 jam</span>
+                <span>Hasil maksimal</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p> 2025 | Dikembangkan dan dikelola oleh Alfu Ramadhan.</p>
+    </footer>
+
+</body>
+</html>

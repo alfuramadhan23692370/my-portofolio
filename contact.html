@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Alfu Ramadhan | Solusi Formspree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel CSS Sophisticated Gradient (Konsisten) */
+        :root {
+            --primary-color: #7afcff; /* Light Cyan/Aqua (Aksen) */
+            --secondary-color: #0a1931; /* Deep Sapphire Blue (Latar Belakang) */
+            --card-bg: #1c2e4a; /* Biru Tua Sedang */
+            --light-text: #ffffff;
+            --font-main: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* Navbar (Gaya Konsisten) */
+        .navbar-layered {
+            background-color: rgba(10, 25, 49, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .logo a { font-size: 1.4em; font-weight: 500; color: var(--primary-color); text-decoration: none; }
+        .nav-links a { color: #ccc; text-decoration: none; margin-left: 25px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .cta-button { padding: 5px 15px; background: var(--primary-color); color: var(--secondary-color); text-decoration: none; border-radius: 4px; font-weight: 600; transition: all 0.3s ease; }
+        .cta-button:hover { background-color: #4edce0; }
+        
+        /* Gaya Konten Halaman Kontak */
+        .contact-section { max-width: 1000px; margin: 50px auto; padding: 0 30px; }
+        .contact-section h1 { font-size: 2.5em; font-weight: 500; color: var(--light-text); text-align: center; margin-bottom: 10px; }
+        .contact-section p.tagline { font-size: 1.1em; color: var(--primary-color); text-align: center; margin-bottom: 50px; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-container h2 { font-size: 2em; color: var(--light-text); margin-bottom: 25px; border-bottom: 2px solid var(--primary-color); display: inline-block; padding-bottom: 5px; }
+
+        /* Input Fields */
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #334e7a;
+            background-color: #11223f;
+            color: var(--light-text);
+            border-radius: 4px;
+            font-family: var(--font-main);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(122, 252, 255, 0.5);
+        }
+
+        .submit-button {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-button:hover { background-color: #4edce0; transform: translateY(-1px); }
+
+        .info-container { background-color: rgba(0, 0, 0, 0.2); padding: 25px; border-radius: 6px; }
+        .info-container h4 { color: var(--primary-color); font-weight: 700; margin-bottom: 5px; }
+        .info-container a { color: #ccc; text-decoration: none; }
+        .info-container a:hover { text-decoration: underline; color: var(--primary-color); }
+
+        @media screen and (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        .footer { background-color: var(--deep-black); color: var(--card-bg); text-align: center; padding: 30px 0; border-top: 2px solid var(--primary-color); margin-top: 50px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-layered">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Alfu Ramadhan</a></div>
+            <div class="nav-links">
+                <a href="index.html">BERANDA</a>
+                <a href="project.html">PROYEK</a>
+                <a href="about.html">PROFIL</a>
+                <a href="contact.html" class="active">KONTAK</a>
+            </div>
+            <a href="contact.html" class="cta-button">KONSULTASI</a>
+        </div>
+    </nav>
+    
+    <section class="contact-section">
+        <h1>MARI BEKERJA SAMA</h1>
+        <p class="tagline">Perkenalkan diri, Sampaikan pesan, permintaan kerjasama, atau peluang baru. Saya akan merespons secepat mungkin.</p>
+        
+        <div class="contact-grid">
+            
+            <div class="form-container">
+                <h2>Kirim Pesan Langsung</h2>
+                
+                <form class="contact-form" action="https://formspree.io/f/manajano" method="POST">
+                    
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="Nama_Lengkap" required>
+
+                    <label for="email">Alamat Email</label>
+                    <input type="text" id="subject" name="Subjek" required>
+
+                    <label for="message">Pesan Anda</label>
+                    <textarea id="message" name="Pesan" required></textarea>
+
+                    <button type="submit" class="submit-button">Kirim Pesan</button>
+                    
+                    <p style="color:var(--primary-color); font-size: 0.8em; margin-top: 15px;">*Formulir ini menggunakan Formspree dan telah dikonfigurasi untuk pengiriman langsung.</p>
+                </form>
+            </div>
+            
+            <div class="info-container">
+                <h2>Info Tambahan</h2>
+                
+                <div class="info-item">
+                    <h4>Email</h4>
+                    <a href="mailto:alfuramad@gmail.com">alfuramad@gmail.com</a>
+                </div>
+
+                <div class="info-item">
+                    <h4>Telepon</h4>
+                    <a href="https://wa.me/6282310371911" target="_blank">WhatsApp Chat 082310371911</a>
+                </div>
+                
+                <div class="info-item">
+                    <h4>Media Sosial</h4>
+                    <a href="https://instagram.com/alfu_ramadhan_" target="_blank">instagram → alfu_ramadhan_</a>
+                </div>
+                
+                <div class="info-item">
+                    <p>Aceh, Indonesia</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>2025 | Dikembangkan dan dikelola oleh Alfu Ramadhan.</p>
+    </footer>
+
+</body>
+</html>

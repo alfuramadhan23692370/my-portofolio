@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Lapisan - Alfu Ramadhan | Portofolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel CSS Sophisticated Gradient */
+        :root {
+            --primary-color: #7afcff; /* Light Cyan/Aqua (Aksen) */
+            --secondary-color: #0a1931; /* Deep Sapphire Blue (Latar Belakang) */
+            --card-bg: #1c2e4a; /* Biru Tua Sedang */
+            --light-text: #ffffff;
+            --font-main: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* -------------------------------------- */
+        /* 💎 Gaya Navbar Layered */
+        /* -------------------------------------- */
+
+        .navbar-layered {
+            background-color: rgba(10, 25, 49, 0.95); /* Deep Blue Semi-Transparan */
+            backdrop-filter: blur(5px);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo a {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .cta-button {
+            padding: 8px 18px;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #4edce0;
+        }
+
+        /* -------------------------------------- */
+        /* Gaya Konten Halaman Proyek */
+        /* -------------------------------------- */
+
+        .header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            /* Gradien Halus di Header */
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--secondary-color) 100%);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 900;
+            color: var(--light-text);
+            text-shadow: 0 0 10px rgba(122, 252, 255, 0.5); /* Soft Glow */
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: var(--primary-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .projects-section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 5px rgba(122, 252, 255, 0.2);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 15px var(--primary-color);
+        }
+
+        .project-image {
+            height: 450px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            opacity: 1;
+        }
+
+        /* Layered Transparency Info Block */
+        .project-info {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2); /* Lapisan transparan di atas card-bg */
+        }
+
+        .project-info h3 {
+            font-size: 1.6em;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .project-info p.description {
+            font-size: 0.9em;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .project-info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-info .tags span {
+            background-color: rgba(122, 252, 255, 0.1);
+            color: var(--primary-color);
+            font-size: 0.75em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid rgba(122, 252, 255, 0.3);
+        }
+
+        .project-info a.btn-view {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--light-text);
+            background-color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .project-info a.btn-view:hover {
+            background-color: #4edce0;
+        }
+
+        .footer {
+            background-color: var(--deep-black);
+            color: var(--card-bg);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-layered">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html">Halaman Project</a></div>
+            <div class="nav-links">
+                <a href="index.html">BERANDA</a>
+                <a href="project.html" class="active">PROJECT</a>
+                <a href="about.html">PROFIL</a>
+                <a href="contact.html">KONTAK</a>
+            </div>
+            <a href="contact.html" class="cta-button">KONSULTASI</a>
+        </div>
+    </nav>
+    
+    <div class="header">
+        <h1>KINERJA</h1>
+        <p>Solusi yang dirancang dengan presisi, disajikan dengan fokus pada kejelasan dan pengalaman pengguna.</p>
+    </div>
+
+    <section class="projects-section">
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="images/Kapal Aceh Hebat 1.jpg" alt="SaaS Dashboard">
+                </div>
+                <div class="project-info">
+                    <h3>SISTEM E-TIKET KAPAL ACEH HEBAT 1</h3>
+                    <p class="description">Mengembangkan aplikasi pemesanan tiket kapal berbasis PHP & MySQL.</p>
+                    <div class="tags">
+                        <span>PHP</span>
+                        <span>MYSQL</span>
+                        <span>BOOTSTRAP</span>
+                    </div>
+                    <a href="project-view-1.html" class="btn-view">Lihat Project →</a>
+                </div>
+    
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="images/Pengaduan Masyarakat.jpg" alt="E-commerce Mobile">
+                </div>
+                <div class="project-info">
+                    <h3>WEBSITE PENGADUAN MASYARAKAT</h3>
+                    <p class="description">Membangun sistem pelaporan berbasis web dengan form dan dashboard admin.</p>
+                    <div class="tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JAVASCRIPT</span>
+                    </div>
+                    <a href="project-view-2.html" class="btn-view">Lihat Project →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="images/layanan joki tugas.jpg" alt="Corporate Branding">
+                </div>
+                <div class="project-info">
+                    <h3>JOKI TUGAS MAHASISWA</h3>
+                    <p class="description">Mengerjakan berbagai tugas kuliah dengan cepat, rapi, dan membantu menghemat waktu Anda.</p>
+                    <div class="tags">
+                        <span>DESAIN</span>
+                        <span>RAPI</span>
+                        <span>HEMAT WAKTU</span>
+                        <span> CEPAT</span>
+                    </div>
+                    <a href="project-view-3.html" class="btn-view">Lihat Project →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>2025 | Dikembangkan dan dikelola oleh Alfu Ramadhan.</p>
+    </footer>
+
+</body>
+</html>

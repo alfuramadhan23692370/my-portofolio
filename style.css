@@ -1,0 +1,231 @@
+/* ===============================
+   FONT & GLOBAL
+================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: #0e121b;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===============================
+   BACKGROUND ANIMATION
+================================= */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, #2b6fff, #0e121b),
+                radial-gradient(circle at bottom right, #00d4ff, #0e121b);
+    filter: blur(100px);
+    z-index: -1;
+    animation: glow 6s infinite alternate;
+}
+
+@keyframes glow {
+    0% { filter: blur(90px); }
+    100% { filter: blur(140px); }
+}
+
+/* ===============================
+   GLASS EFFECT (Reusable)
+================================= */
+.glass {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+}
+
+/* ===============================
+   NAVBAR
+================================= */
+.navbar {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 20px;
+    margin: 20px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+.logo span {
+    color: #4db8ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+    color: #4db8ff;
+}
+
+/* ===============================
+   HERO SECTION
+================================= */
+.hero {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.hero-card {
+    padding: 40px;
+    text-align: center;
+    max-width: 600px;
+    animation: fadeIn 1.4s ease-in-out;
+}
+
+.profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.4);
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #4db8ff;
+}
+
+.role {
+    font-size: 1.2rem;
+    margin-top: -10px;
+    opacity: 0.8;
+}
+
+.bio {
+    margin: 20px 0;
+    opacity: 0.9;
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+.btn {
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin: 10px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+/* Main button */
+.primary {
+    background: #4db8ff;
+    color: black;
+}
+.primary:hover {
+    background: white;
+}
+
+/* Outline button */
+.secondary {
+    color: #4db8ff;
+    border: 2px solid #4db8ff;
+}
+.secondary:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===============================
+   SKILLS SECTION
+================================= */
+.skills {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.skills h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.skills-grid {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    margin-top: 20px;
+}
+
+.skill {
+    padding: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===============================
+   FOOTER
+================================= */
+.footer {
+    text-align: center;
+    padding: 25px;
+    margin: 40px 20px;
+    opacity: 0.7;
+    border-radius: 12px;
+}
+
+/* ===============================
+   ANIMATIONS
+================================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE (Mobile)
+================================= */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .hero-card {
+        padding: 25px;
+    }
+
+    .profile {
+        width: 120px;
+        height: 120px;
+    }
+
+    .bio {
+        width: 90%;
+        margin: auto;
+    }
+}
